@@ -1,0 +1,11 @@
+{
+  "type": "normal",
+  "fileName": "pixel-city.svg",
+  "backgroundColor": "#0b0e1a",
+  "foregroundColor": "#e6edf3",
+  "strongColor": "#ff4fa3",
+  "weakColor": "#8b93b0",
+  "radarColor": "#39d0ff",
+  "growingAnimation": true,
+  "contribColors": ["#161b2e", "#0f4c66", "#1784ad", "#2bb3e0", "#6fe3ff"]
+}

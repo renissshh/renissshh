@@ -1,4 +1,4 @@
-name: Generate snake
+name: Generate profile graphics
 
 on:
   schedule:
@@ -15,16 +15,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Activity graph
-        run: node .github/scripts/activity.mjs
+
+      - name: 3D contribution city
+        uses: yoshi389111/github-profile-3d-contrib@latest
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_USER: ${{ github.repository_owner }}
+          USERNAME: ${{ github.repository_owner }}
+          SETTING_JSON: ./.github/3d-settings.json
+
+      - name: Collect 3D output
+        run: |
+          mkdir -p dist
+          cp profile-3d-contrib/pixel-city.svg dist/pixel-city.svg
+
       - uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/github-snake.svg?color_snake=%23e8e4dc&color_dots=%23161617,%234a1a1f,%237d1520,%23b01226,%23e11d2e
+            dist/github-snake.svg?color_snake=%23ff4fa3&color_dots=%23161b2e,%230f4c66,%231784ad,%232bb3e0,%236fe3ff
+
       - uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: output
