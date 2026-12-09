@@ -8,6 +8,10 @@
 
 <br /><br />
 
+<img src="assets/stack-v2.svg" alt="Tech stack: AWS, JavaScript, Node.js, Express, React, MongoDB, Python, Docker, Linux, Git, GitHub, HTML, Tailwind, Postman" width="532" />
+
+<br /><br />
+
 <img src="https://raw.githubusercontent.com/renissshh/renissshh/output/pixel-city.svg" alt="3D contribution graph: every commit day becomes a building" width="100%" />
 
 </div>
