@@ -97,6 +97,13 @@ def hero():
         f'<rect x="1.5" y="1.5" width="517" height="34" rx="7" fill="{PANEL}"/>'
         '<rect x="40" y="1.6" width="440" height="1" fill="url(#tophl)"/>',
     )
+    s = s.replace(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="464" viewBox="0 0 800 464">'
+        '<svg x="0" y="0" width="260" height="464" viewBox="0 0 392 700">',
+        '<svg xmlns="http://www.w3.org/2000/svg" width="676" height="250" viewBox="0 0 676 250">'
+        '<svg x="0" y="0" width="140" height="250" viewBox="0 0 392 700">',
+    )
+    s = s.replace(card_open, '<svg x="156" y="0" width="520" height="250" viewBox="0 0 520 250">')
     with open(os.path.join(OUT, "whoami.svg"), "w") as f:
         f.write(s)
 
