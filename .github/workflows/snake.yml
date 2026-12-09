@@ -16,23 +16,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: 3D contribution city
-        uses: yoshi389111/github-profile-3d-contrib@latest
+      - name: 3D contribution graph
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           USERNAME: ${{ github.repository_owner }}
-          SETTING_JSON: ./.github/3d-settings.json
-
-      - name: Collect 3D output
-        run: |
-          mkdir -p dist
-          cp profile-3d-contrib/pixel-city.svg dist/pixel-city.svg
-
-      - uses: Platane/snk/svg-only@v3
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            dist/github-snake.svg?color_snake=%23ff4fa3&color_dots=%23161b2e,%230f4c66,%231784ad,%232bb3e0,%236fe3ff
+        run: python3 .github/scripts/contrib3d.py dist/contrib-3d.svg
 
       - uses: crazy-max/ghaction-github-pages@v4
         with:
