@@ -5,7 +5,7 @@ import os
 import sys
 import urllib.request
 
-from theme import BG, DIM, EDGE, LEVELS, MARBLE, MONO, MUTED, SERIF, STONE, shade
+from theme import BG, DIM, EDGE, LEVELS, MARBLE, MONO, MUTED, SERIF, SILVER, STONE, shade
 
 WEEKS = 26
 A, B = 13, 6.5
@@ -50,17 +50,42 @@ def streaks(days):
     return current, longest
 
 
-def cube(sx, sy, h, level):
-    top = LEVELS[level]
-    left, right = shade(top, 0.72), shade(top, 0.52)
+def steel_defs():
+    out = []
+    for i, top in enumerate(LEVELS):
+        out.append(
+            f'<linearGradient id="t{i}" x1="0" y1="0" x2="1" y2="1">'
+            f'<stop offset="0" stop-color="{shade(top, 1.28)}"/><stop offset="1" stop-color="{shade(top, 0.92)}"/></linearGradient>'
+            f'<linearGradient id="l{i}" x1="0" y1="0" x2="0" y2="1">'
+            f'<stop offset="0" stop-color="{shade(top, 0.86)}"/><stop offset="1" stop-color="{shade(top, 0.5)}"/></linearGradient>'
+            f'<linearGradient id="r{i}" x1="0" y1="0" x2="0" y2="1">'
+            f'<stop offset="0" stop-color="{shade(top, 0.64)}"/><stop offset="1" stop-color="{shade(top, 0.34)}"/></linearGradient>'
+        )
+    return "".join(out)
+
+
+def cube(sx, sy, h, level, edge=True, shine=None):
     a, b = A - 1.1, B - 0.55
     t = sy - h
     pts = lambda ps: " ".join(f"{x:.1f},{y:.1f}" for x, y in ps)
-    return (
-        f'<polygon points="{pts([(sx - a, t), (sx, t + b), (sx, sy + b), (sx - a, sy)])}" fill="{left}"/>'
-        f'<polygon points="{pts([(sx, t + b), (sx + a, t), (sx + a, sy), (sx, sy + b)])}" fill="{right}"/>'
-        f'<polygon points="{pts([(sx, t - b), (sx + a, t), (sx, t + b), (sx - a, t)])}" fill="{top}"/>'
+    right = [(sx, t + b), (sx + a, t), (sx + a, sy), (sx, sy + b)]
+    out = (
+        f'<polygon points="{pts([(sx - a, t), (sx, t + b), (sx, sy + b), (sx - a, sy)])}" fill="url(#l{level})"/>'
+        f'<polygon points="{pts(right)}" fill="url(#r{level})"/>'
+        f'<polygon points="{pts([(sx, t - b), (sx + a, t), (sx, t + b), (sx - a, t)])}" fill="url(#t{level})"/>'
     )
+    if edge:
+        out += (
+            f'<polyline points="{pts([(sx - a, t), (sx, t + b), (sx + a, t)])}" fill="none" '
+            f'stroke="{shade(LEVELS[level], 1.45)}" stroke-width="0.7" stroke-opacity="0.8"/>'
+        )
+    if shine is not None:
+        out += (
+            f'<polygon points="{pts(right)}" fill="#fff" opacity="0">'
+            f'<animate attributeName="opacity" values="0;0.38;0;0" keyTimes="0;0.12;0.3;1" dur="5s" '
+            f'begin="{shine:.2f}s" repeatCount="indefinite"/></polygon>'
+        )
+    return out
 
 
 def render(cal):
@@ -82,6 +107,7 @@ def render(cal):
             di = datetime.date.fromisoformat(d["date"]).isoweekday() % 7
             cells.append((wi, di, d))
     cells.sort(key=lambda c: (c[0] + c[1], c[0]))
+    tallest = max(cells, key=lambda c: c[2]["contributionCount"])
     for wi, di, d in cells:
         count = d["contributionCount"]
         level = LEVEL_INDEX.get(d["contributionLevel"], 0)
@@ -95,7 +121,7 @@ def render(cal):
             f'<animate attributeName="opacity" from="0" to="1" begin="{delay:.2f}s" dur="0.45s" fill="freeze"/>'
             f'<animateTransform attributeName="transform" type="translate" from="0 {rise}" to="0 0" '
             f'begin="{delay:.2f}s" dur="0.7s" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.8 0.3 1" fill="freeze"/>'
-            f"{cube(sx, sy, h, level)}</g>"
+            f"{cube(sx, sy, h, level, edge=count > 0, shine=delay + 1.2 if (wi, di, d) == tallest and count else None)}</g>"
         )
 
     def stat(y, value, label, d):
@@ -118,7 +144,8 @@ def render(cal):
     svg = (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" '
         f'aria-label="3D contribution graph: {cal["totalContributions"]} contributions in the last year">'
-        f'<rect width="{W}" height="{H}" rx="10" fill="{BG}" stroke="{EDGE}"/>'
+        f"<defs>{SILVER}{steel_defs()}</defs>"
+        f'<rect x="0.75" y="0.75" width="{W - 1.5}" height="{H - 1.5}" rx="10" fill="{BG}" stroke="url(#silver)" stroke-width="1.5"/>'
         f'<line x1="250" y1="30" x2="250" y2="{H - 30}" stroke="{EDGE}"/>'
         f"{side}{''.join(blocks)}"
         f'<text x="{W - 24}" y="{H - 18}" text-anchor="end" font-family="{MONO}" font-size="10" letter-spacing="2" '
