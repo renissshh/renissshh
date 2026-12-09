@@ -28,15 +28,13 @@ def banner():
         f'<rect width="{W}" height="{H}" fill="#000"/>'
         f'<image width="{W}" height="{H}" xlink:href="data:image/jpeg;base64,{img}" opacity="0">'
         f'<animate attributeName="opacity" from="0" to="1" dur="1.4s" fill="freeze"/></image>'
-        f'<g {fade(0.3)}><text x="58" y="112" font-family="{MONO}" font-size="12" letter-spacing="5" fill="{MUTED}">'
-        f"MCA · PSG TECH · COIMBATORE</text></g>"
-        f'<g {fade(0.55)}><text x="56" y="166" font-family="{SERIF}" font-size="42" letter-spacing="7" fill="{MARBLE}">'
+        f'<g {fade(0.3)}><text x="56" y="150" font-family="{SERIF}" font-size="42" letter-spacing="7" fill="{MARBLE}">'
         f"CLOUD ENGINEER</text></g>"
-        f'<g {fade(0.8)}><text x="58" y="200" font-family="{SERIF}" font-style="italic" font-size="20" letter-spacing="6" '
+        f'<g {fade(0.55)}><text x="58" y="184" font-family="{SERIF}" font-style="italic" font-size="20" letter-spacing="6" '
         f'fill="{STONE}">in training</text></g>'
-        f'<rect x="58" y="222" width="0" height="1" fill="{DIM}">'
+        f'<rect x="58" y="206" width="0" height="1" fill="{DIM}">'
         f'<animate attributeName="width" from="0" to="250" begin="1s" dur="1.1s" fill="freeze"/></rect>'
-        f'<g {fade(1.2)}><text x="58" y="250" font-family="{MONO}" font-size="12" letter-spacing="1" fill="{MUTED}">'
+        f'<g {fade(1.2)}><text x="58" y="234" font-family="{MONO}" font-size="12" letter-spacing="1" fill="{MUTED}">'
         f'&gt; learning aws · docker · networking<tspan fill="{MARBLE}">_<animate attributeName="opacity" '
         f'values="1;1;0;0" dur="1s" repeatCount="indefinite"/></tspan></text></g>'
         f"</svg>"
