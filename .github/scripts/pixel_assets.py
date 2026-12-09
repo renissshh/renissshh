@@ -185,7 +185,7 @@ def banner():
                 c.rect(x + (0 if (x // 2) % 2 else 1), (i + 1) * band_h - 1, 1, 1, bands[i + 1])
     for i in range(70):
         x, y = rnd.randrange(W), rnd.randrange(0, 44)
-        if 24 <= x <= 216 and 5 <= y <= 44:
+        if 30 <= x <= 210 and 21 <= y <= 33:
             continue
         col = rnd.choice([TEXT, TEXT, CYAN, AMBER])
         c.raw(f'<rect x="{x}" y="{y}" width="1" height="1" fill="{col}"{twinkle(i)}></rect>')
@@ -237,25 +237,21 @@ def banner():
                     else:
                         c.rect(wx, wy, 1, 1, col)
         x += bw
-    name = "SRI NITHISH"
-    size = 3
-    tw = text_width(name, size)
-    tx = (W - tw) // 2
-    c.text(name, tx + 1, 9, MAGENTA, size)
-    c.text(name, tx, 8, TEXT, size)
     sub = "> CLOUD ENGINEER IN TRAINING"
-    sw = text_width(sub + "_")
+    size = 1
+    sw = text_width(sub + "_", size)
     sx = (W - sw) // 2
-    c.text(sub, sx, 35, CYAN)
+    c.text(sub, sx + 1, 25, MAGENTA, size)
+    c.text(sub, sx, 24, CYAN, size)
     c.text(
         "_",
-        sx + text_width(sub) + 1,
-        35,
+        sx + text_width(sub, size) + size,
+        24,
         CYAN,
-        1,
+        size,
         '><animate attributeName="opacity" values="1;1;0;0" dur="1s" repeatCount="indefinite"/',
     )
-    c.save("banner.svg", "Pixel art night city with the title Sri Nithish, cloud engineer in training")
+    c.save("banner.svg", "Pixel art night city: cloud engineer in training")
 
 
 EQUIPPED = [

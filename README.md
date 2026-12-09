@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/pixel/banner.svg" alt="Pixel art night city with the title Sri Nithish, cloud engineer in training" width="100%" />
+<img src="assets/pixel/banner.svg" alt="Pixel art night city: cloud engineer in training" width="100%" />
 
 <br /><br />
 
